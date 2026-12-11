@@ -32,6 +32,8 @@
 #' @param min_snr Numeric vector of length 1. Indicates the minimum
 #'   signal-to-noise ratio (SNR) below which PSMs (sum of all channels) are
 #'   going to be filtered out. Default is 1,000.
+#' @param fp_version Character vector of length 1 indicating FragPipe's version.
+#'   Default is "24".
 #'
 #' @return A list containing both peptide and protein level information.
 #' @export tmt_integrator
@@ -45,7 +47,8 @@ tmt_integrator <- function(psm,
                            pep_prob_thr = 0.9,
                            sum_ms2_int_thr = 0.05,
                            min_resolution = 45000,
-                           min_snr = 1000){
+                           min_snr = 1000,
+                           fp_version = "24"){
   
   # TODO: if phosphoproteomics, sum_ms2_int_thr is 0.025 (2.5%), and must contain phosphorylation
   # NOTE: The janitor::make_clean_names(Assigned.Modifications) takes forever when the dataset is large
@@ -64,15 +67,14 @@ tmt_integrator <- function(psm,
                                                 Assigned.Modifications),
                   Assigned.Modifications = gsub("\\.", "_", Assigned.Modifications),
                   organism = sub('.*\\_', '', Protein)) %>%  
-    dplyr::filter_out(Is.Decoy == TRUE) %>%
     dplyr::filter(organism %in% toupper(org)) # remove contaminants from other species
   
-  if (isTRUE(astral)){
-    
+  if (fp_version == "24"){ # update in fragpipe v24
     psm <- psm %>% 
-      dplyr::filter(Is.Contaminant == FALSE,
-                    Is.Decoy == FALSE)
+      dplyr::filter_out(Is.Decoy == TRUE,
+                        Is.Contaminant == TRUE)
   }
+
   
   # 1. If there's a ref/pool channel (+1 plexes), no 0 in them
   
