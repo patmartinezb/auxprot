@@ -9,10 +9,14 @@ tmt_integrator(
   metadata,
   org,
   tmt,
+  astral = FALSE,
   use.unique = FALSE,
   purity_thr = 0.5,
   pep_prob_thr = 0.9,
-  sum_ms2_int_thr = 0.05
+  sum_ms2_int_thr = 0.05,
+  min_resolution = 45000,
+  min_snr = 1000,
+  fp_version = "24"
 )
 }
 \arguments{
@@ -20,13 +24,16 @@ tmt_integrator(
 
 \item{metadata}{Input dataframe. Metadata associated to \code{psm}.}
 
-\item{org}{Input vector of length >= 1. Indicates the species (could be several) the data belongs
-to.}
+\item{org}{Input vector of length >= 1. Indicates the species (could be
+several) the data belongs to.}
 
 \item{tmt}{Input vector of length 1. Indicates the type of TMT used, either
 \code{tmt}, \code{tmtpro} or \code{tmtpro0}.}
 
-\item{use.unique}{Whether to use only unique peptides for quantification. Default is FALSE.}
+\item{astral}{Whether the mass spec used was an Astral (default FALSE)}
+
+\item{use.unique}{Whether to use only unique peptides for quantification.
+Default is FALSE.}
 
 \item{purity_thr}{Numeric vector of length 1. Indicates purity threshold.
 Default is 0.5 (50\%).}
@@ -38,15 +45,27 @@ threshold. Default is 0.9.}
 of MS2 intensity below which PSMs are going to be filtered out. Default is
 0.05 (5\%). For PTM data, such as phosphorylation, it should be 0.025
 (2.5\%).}
+
+\item{min_resolution}{Numeric vector of length 1. Indicates the minimum
+resolution below which PSMs are going to be filtered out. Default is
+45,000.}
+
+\item{min_snr}{Numeric vector of length 1. Indicates the minimum
+signal-to-noise ratio (SNR) below which PSMs (sum of all channels) are
+going to be filtered out. Default is 1,000.}
+
+\item{fp_version}{Character vector of length 1 indicating FragPipe's version.
+Default is "24".}
 }
 \value{
-A list containing both peptide and protein level information
+A list containing both peptide and protein level information.
 }
 \description{
 \code{tmt_integrator()} mimics the FragPipe's TMT Integrator module
 filters for TMT data, minus de PSM normalization. This includes purity and
 peptide probability filters, as well as a minimum summed MS2 intensity,
-presence of TMT and, optionally, PTM labeling. It summarises PSM
-information to the peptide and subsequent protein level, for further
-analysis.
+presence of TMT and, optionally, PTM labeling. If an Astral mass spec is
+used, it also performs minimum summed SNR and resolution filtering (but not
+minimum MS2 intensity). It summarises PSM information to the peptide and
+subsequent protein level, for further analysis.
 }

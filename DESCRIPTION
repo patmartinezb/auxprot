@@ -8,7 +8,6 @@ Description: Collection of wrapper functions to perform start-to-end proteomic a
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Imports: 
     BiocParallel,
     clusterProfiler,
@@ -48,3 +47,4 @@ BugReports: https://github.com/patmartinezb/auxprot/issues
 Depends: 
     R (>= 2.10)
 LazyData: true
+Config/roxygen2/version: 8.1.0

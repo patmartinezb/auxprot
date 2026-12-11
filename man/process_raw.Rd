@@ -4,7 +4,7 @@
 \alias{process_raw}
 \title{Clean proteomic data matrix}
 \usage{
-process_raw(software, raw, metadata, phospho = FALSE)
+process_raw(software, raw, metadata, phospho = FALSE, peptide = FALSE)
 }
 \arguments{
 \item{software}{String of length 1 indicating the software of origin, either
@@ -20,6 +20,9 @@ with the protein identifications (called either "Index", "Accession" or
 
 \item{phospho}{TRUE or FALSE (default), whether \code{raw} is a phosphoproteomic
 data matrix.}
+
+\item{peptide}{TRUE or FALSE (default), whether the input dataframe is data
+at the peptide- or protein-level, respectively.}
 }
 \value{
 A dataframe with the proteomic data ready to work with.
